@@ -1,0 +1,17 @@
+services:
+  bol-khata:
+    build: .
+    container_name: bol-khata
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Optional. Leave empty and the app still starts and works fully.
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+    volumes:
+      - khata-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  khata-data:
