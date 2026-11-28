@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Bol Khata — a voice-first credit ledger for small Indian shops.">
+  <title>Bol Khata — बोल खाता</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- First launch: choose a language -->
+  <section id="setup" class="setup" hidden>
+    <div class="setup-inner">
+      <div class="logo">📒</div>
+      <h1>Bol Khata</h1>
+      <p class="tag">बोलो, लिखा जाएगा · ಹೇಳಿ, ಬರೆಯಲಾಗುತ್ತದೆ · Speak, it gets written</p>
+      <label class="shop-label" for="shopInput">Shop name / दुकान का नाम</label>
+      <input id="shopInput" class="shop-input" placeholder="Lakshmi Store" maxlength="60">
+      <div class="lang-grid">
+        <button class="lang-btn" data-lang="hi"><span class="big">अ</span>हिन्दी</button>
+        <button class="lang-btn" data-lang="kn"><span class="big">ಕ</span>ಕನ್ನಡ</button>
+        <button class="lang-btn" data-lang="en"><span class="big">A</span>English</button>
+      </div>
+    </div>
+  </section>
+
+  <header class="top">
+    <div class="brand"><span class="logo-sm">📒</span><span id="shopName">Bol Khata</span></div>
+    <select id="langSelect" aria-label="Language">
+      <option value="hi">हिन्दी</option>
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="en">English</option>
+    </select>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="home" data-t="home">Home</button>
+    <button class="tab" data-view="customers" data-t="customers">Customers</button>
+  </nav>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <section id="homeView">
+      <div class="stats">
+        <div class="stat credit"><span data-t="todayCredit">Credit today</span><strong id="todayCredit">₹0</strong></div>
+        <div class="stat paid"><span data-t="todayPaid">Collected today</span><strong id="todayPaid">₹0</strong></div>
+      </div>
+
+      <div class="convo" aria-live="polite">
+        <div class="bubble bot"><span id="botText"></span><button id="replayBtn" class="speaker" aria-label="Repeat">🔊</button></div>
+        <div class="bubble user" hidden><span id="userText"></span></div>
+        <div id="pendingBox" class="pending" hidden></div>
+      </div>
+
+      <div id="tryLines" class="try"></div>
+
+      <h2 data-t="recent">Recent entries</h2>
+      <ul id="recentList" class="list"></ul>
+      <button id="undoBtn" class="btn ghost small" data-t="undo">Undo last entry</button>
+    </section>
+
+    <section id="customersView" hidden>
+      <h2 data-t="customers">Customers</h2>
+      <ul id="customerList" class="list"></ul>
+      <button id="resetBtn" class="btn ghost small">Reset demo data</button>
+    </section>
+
+    <p id="aiStatus" class="ai-status"></p>
+  </main>
+
+  <!-- Bottom 40%: the big mic -->
+  <footer class="mic-zone">
+    <form id="typeForm" class="type-form">
+      <input id="typeInput" autocomplete="off" aria-label="Type a command">
+      <button type="submit" class="send" data-t="send">Send</button>
+    </form>
+    <button id="micBtn" class="mic" aria-label="Speak">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      <span class="ring"></span>
+    </button>
+    <div id="micLabel" class="mic-label">Tap and speak</div>
+  </footer>
+
+  <div id="histModal" class="modal" hidden>
+    <div class="sheet">
+      <div class="sheet-head"><h3 id="histTitle"></h3><button id="histClose" class="btn ghost small" data-t="close">Close</button></div>
+      <ul id="histList" class="list"></ul>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/parser.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
