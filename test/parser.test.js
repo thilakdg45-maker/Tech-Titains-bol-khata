@@ -19,6 +19,8 @@ const cases = [
   ['Fatima ka kitna baaki hai?', 'CHECK_BALANCE', null, 'Fatima'],
   ['फातिमा का कितना बाकी है', 'CHECK_BALANCE', null, 'Fatima'],
   ['ಸುರೇಶ್ ಬಾಕಿ ಎಷ್ಟು', 'CHECK_BALANCE', null, 'Suresh'],
+  ['ಫಾತಿಮಾ ಅವರ ಬಾಕಿ ಎಷ್ಟು', 'CHECK_BALANCE', null, 'Fatima'],
+  ['ಸುರೇಶ್ ಅವರಿಂದ 100 ರೂಪಾಯಿ ಬಂತು', 'ADD_PAYMENT', 100, 'Suresh'],
   ['Manjunath dhai sau udhaar', 'ADD_CREDIT', 250, 'Manjunath'],
   ['Suresh saade teen sau udhaar', 'ADD_CREDIT', 350, 'Suresh'],
   ['Suresh two fifty credit', 'ADD_CREDIT', 250, 'Suresh'],
@@ -44,6 +46,8 @@ test('global intents', () => {
   assert.strictEqual(P.parse('ಈ ವಾರದ ಲೆಕ್ಕ ಹೇಳಿ', C).intent, 'WEEKLY_SUMMARY');
   assert.strictEqual(P.parse('Sabko reminder bhejo', C).intent, 'SEND_REMINDERS');
   assert.strictEqual(P.parse('सबको रिमाइंडर भेजो', C).intent, 'SEND_REMINDERS');
+  assert.strictEqual(P.parse('ಎಲ್ಲರಿಗೂ ರಿಮೈಂಡರ್ ಕಳಿಸಿ', C).intent, 'SEND_REMINDERS');
+  assert.strictEqual(P.parse('ಎಲ್ಲರಿಗೂ ರಿಮೈಂಡರ್ ಕಳಿಸು', C).intent, 'SEND_REMINDERS');
   assert.strictEqual(P.parse('galti ho gayi', C).intent, 'UNDO');
   assert.strictEqual(P.parse('ತಪ್ಪಾಯಿತು', C).intent, 'UNDO');
 });

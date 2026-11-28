@@ -298,7 +298,7 @@
     'is', 'iss', 'इस', 'us', 'उस', 'saman', 'saaman', 'सामान', 'maal', 'paise', 'पैसे', 'aur', 'और', 'and', 'the', 'of', 'to',
     'from', 'for', 'has', 'have', 'had', 'a', 'an', 'please', 'bhai', 'भाई', 'sir', 'madam', 'saab', 'sabko', 'सबको', 'sab',
     'सब', 'everyone', 'all', 'bhejo', 'भेजो', 'send', 'batao', 'बताओ', 'tell', 'me', 'my', 'how', 'much', 'what', 'is',
-    'kar', 'karo', 'do', 'de', 'दो', 'दे', 'ಈ', 'ee', 'helu', 'ಹೇಳಿ', 'heli', 'kalisu', 'ಕಳಿಸು', 'ellarigu',
+    'kar', 'karo', 'do', 'de', 'दो', 'दे', 'ಈ', 'ee', 'helu', 'ಹೇಳಿ', 'heli', 'kalisu', 'ಕಳಿಸು', 'kalisi', 'ಕಳಿಸಿ', 'ellarigu',
     'ಎಲ್ಲರಿಗೂ', 'ide', 'ಇದೆ', 'ge', 'ಗೆ', 'rupaye', 'rupees', 'ರೂಪಾಯಿ', 'रुपये', 'रुपए', 'wala', 'vala', 'वाला', 'last', 'entry',
     'pichli', 'पिछली', 'ho', 'gayi', 'gai', 'गई', 'गयी', 'हो', 'gaya', 'गया', 'on', 'new', 'naya', 'नया']);
 
