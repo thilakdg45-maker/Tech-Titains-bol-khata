@@ -282,8 +282,9 @@ function matchRoute(method, pathname) {
   return null;
 }
 
-const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
+const app = async (req, res) => {
+  if (!db) load();
+  const url = new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
   if (!url.pathname.startsWith('/api/')) return serveStatic(req, res, url.pathname);
   const route = matchRoute(req.method, url.pathname);
   if (!route) return send(res, 404, { error: 'Unknown endpoint' });
@@ -294,13 +295,17 @@ const server = http.createServer(async (req, res) => {
   } catch (e) {
     send(res, 400, { error: e.message || 'Bad request' });
   }
-});
+};
+
+const server = http.createServer(app);
 
 load();
-server.listen(PORT, () => {
-  console.log(`Bol Khata running on http://localhost:${PORT}`);
-  console.log(OPENAI_API_KEY ? 'AI fallback: enabled' : 'AI fallback: key not set (built-in parser only)');
-});
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`Bol Khata running on http://localhost:${PORT}`);
+    console.log(OPENAI_API_KEY ? 'AI fallback: enabled' : 'AI fallback: key not set (built-in parser only)');
+  });
+}
 
-module.exports = server;
+module.exports = app;
 module.exports.server = server;
