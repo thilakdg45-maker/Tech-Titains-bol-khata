@@ -8,12 +8,13 @@
 
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const { buildSeed } = require('./seed');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
-const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL ? path.join(os.tmpdir(), 'bolkhata-data') : path.join(__dirname, 'data'));
 const DATA_FILE = path.join(DATA_DIR, 'khata.json');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const OPENAI_API_KEY = (process.env.OPENAI_API_KEY || '').trim();
@@ -301,4 +302,5 @@ server.listen(PORT, () => {
   console.log(OPENAI_API_KEY ? 'AI fallback: enabled' : 'AI fallback: key not set (built-in parser only)');
 });
 
-module.exports = { server };
+module.exports = server;
+module.exports.server = server;
